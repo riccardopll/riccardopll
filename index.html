@@ -14,9 +14,18 @@
       >
         <header class="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <div>
-            <h1 class="text-2xl font-medium tracking-normal text-white sm:text-3xl">
-              Riccardo Palleschi
-            </h1>
+            <div class="flex items-center gap-3">
+              <h1 class="text-2xl font-medium tracking-normal text-white sm:text-3xl">
+                Riccardo Palleschi
+              </h1>
+              <button
+                id="dino-home"
+                type="button"
+                class="dino-home"
+                aria-label="Wake up the dinosaur"
+                title="Wake up the dino"
+              ></button>
+            </div>
             <p class="mt-1 text-sm text-(--color-muted)">@riccardopll</p>
           </div>
           <nav class="flex flex-wrap gap-x-2 gap-y-2 text-(--color-muted)" aria-label="Links">
@@ -102,5 +111,6 @@
         </section>
       </article>
     </main>
+    <script type="module" src="/src/dino.ts"></script>
   </body>
 </html>
