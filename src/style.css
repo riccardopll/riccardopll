@@ -73,10 +73,82 @@ a {
 }
 
 .link:focus-visible,
-.text-link:focus-visible {
+.text-link:focus-visible,
+.dino-home:focus-visible,
+.dino-roamer:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.dino-home {
+  position: relative;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dino-home.is-away .dino-svg {
+  opacity: 0;
+}
+
+.dino-home.is-away::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  opacity: 0.35;
+  transform: translateX(-50%);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.dino-home.is-away:hover::after,
+.dino-home.is-away:focus-visible::after {
+  background: var(--color-accent);
+  opacity: 0.85;
+}
+
+.dino-roamer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: transform;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.55));
+}
+
+.dino-svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  image-rendering: pixelated;
+}
+
+.dino-roamer.is-facing-left .dino-svg {
+  scale: -1 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
